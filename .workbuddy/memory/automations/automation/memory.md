@@ -112,6 +112,16 @@
 - **下次更新日期**：2026-10-27（周二）；下期应覆盖 2026.10.19–10.25。
 - **路径注意（沿用既往教训）**：用户查询步骤3「在 wechat-weekly 目录执行 node ..\build_html.js」会误写 index.html 到 wechat-weekly/wechat-weekly/（build_html.js 用相对 cwd 的 wechat-weekly/index.html），本次按正确方式（父目录 build、wechat-weekly 内 clean）执行。
 
+## 2026-12-08（周二）执行 —— 构建完成，推送失败
+- **期次**：新增 p32 = 2026.12.1–12.7，共 21 条（WorkBuddy 2、微信小店 8、视频号 2、微信支付 2、公众号/服务号 1、小程序/开放平台 3、企业微信 2、推客 1）。
+- **本期主线**：微信小店 12 月三项激励（服务商 12/3、热招品牌代运营 12/3、潜力新商 12/4）+ 推客 12 月激励（12/7 发布、12/1 起）；财付通 12/1《微信支付 AI 专属卡服务协议》12/31 生效；微信公开课 12/7 盘点披露视频号文章转视频内测/企微组件、小程序贴图加热计划 12/3 启动、企微大圆 Skills+连接器；带货者内容等级 12/1–12/7 公示预计 12/8 生效。
+- **链接合规**：21 条链接全部官方域；灰度/第三方盘点信息均标注 ⚠️ 且未挂第三方媒体链接；微信小店四固定 URL 全部抓取。
+- **构建与校验**：父目录 `node build_html.js` → wechat-weekly `node ../clean_tags.js`。active 仅 p32、PERIODS 首条 p32、activePeriodId='p32'、period-content 35/35、p32 div 平衡、items/titles/links 各 21、dim-count 合计 21、script 1/1、JS 可解析、mobile/print @media 各 1、无残留 `${`、footer 12/8→12/15。
+- **阻塞**：本地 commit `e73ab28` 已生成，但 `git push origin main` 失败——remote 内嵌 PAT 与 credential helper token 均返回 401，GitHub 连接器 unauthorized 且 reconnect 对当前任务不可用，Chrome 未登录 GitHub。线上仍为 p31 / 最近更新 12/1（HTTP 200）。
+- **未执行**：企业微信群「今天的努力工作让股票涨了吗？」推送——线上未更新，发送本期摘要+链接会误导群成员。
+- **恢复**：刷新 GitHub 凭证后直接 `git push origin main`（本地 commit 已就绪），验证 p32 active 后补发群消息。父目录保留 `_p32_block.html`、`build_html.js.bak_p32`；临时校验脚本已可清理。
+- **下次更新日期**：2026-12-15（周二）；下期应覆盖 2026.12.8–12.14。
+
 ## 2026-10-27（周二）执行
 - **期次**：新增 p26 = 2026.10.19–10.25（上一完整周一到周日）。最新期次变为 p26。
 - **内容来源**：全网搜索 9 大产品线 + 微信小店成长中心官方公告/规则中心/新规速递/手册中心（notice/all、rule/shop、webdoc 深链）。共收录 19 条（微信小店 7、视频号 3、微信支付 2、公众号/服务号 2、小程序/微信开放平台 2、企业微信 2、推客 1）。
