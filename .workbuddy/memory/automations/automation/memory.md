@@ -230,3 +230,16 @@
 - **下次更新日期**：2026-12-1（周二）；下期应覆盖 2026.11.23–11.29（注：11/23 唱片类目预售延长、卖场型店铺认证指引可归入下期）。
 - **路径注意（沿用既往教训）**：用户查询步骤3「在 wechat-weekly 目录执行 node ..\build_html.js」会误写 index.html 到 wechat-weekly/wechat-weekly/，本次按正确方式（父目录 build、wechat-weekly 内 clean）执行。
 
+## 2026-12-15（周二）执行
+- **期次**：新增 p33 = 2026.12.8–12.14（上一完整周一到周日）。最新期次变为 p33。共 21 条（WorkBuddy 2、微信小店 7、视频号 2、微信支付 3、公众号/服务号 2、小程序/开放平台 2、企业微信 2、推客 1）。
+- **本期主线**：微信小店带货者「内容等级」新规 12/8 正式落地（四维度22项、接入星级/流量/带货分，达标直播间GMV 5.2倍）；「品牌好物推荐官」品牌任务（26年12月）12/14 发布；「获取商品提审限额」接口 12/14 调整（2027/1/1全量下线旧字段）；珠宝首饰新增珊瑚二级类目（12/18生效）+ 宠物出行6品类预售；服务商版潜力新商政策（12/8）。视频号 12/14《直播违规治理公告（11月）》处置43848违规直播间。WorkBuddy 客户端 5.13.0/5.13.1 灰度 + CLI v2.191.0/v2.191.1。微信支付合作伙伴文档12月批次（12/9）+ 长期无交易商户解控12/21生效 + 香港心水小店计划。开发者工具稳定版 2.02.2612010（12/11）。
+- **链接合规**：21 条链接全部官方域（www.workbuddy.cn/ai、store.weixin.qq.com、channels.weixin.qq.com、pay.wechatpay.cn、pay.weixin.qq.com、mp.weixin.qq.com、developers.weixin.qq.com、work.weixin.qq.com、open.work.weixin.qq.com）。微信小店四固定URL全部抓取（notice/all、rule/shop已修订、manual/shop、home）。直播治理公告、鸿蒙功能、自媒体公告、方言转文字、港心水小店、企微风控均标注「第三方整理/非官方公告」，未挂第三方媒体链接。
+- **⚠️ 链接踩坑**：初稿给「长期无交易商户解控」条目配了自造深链 `pay.weixin.qq.com/doc/v3/partner/4012076406`，WebFetch 验证实际是「商圈会员积分服务授权结果通知」（无关页），已改为已验证的官方合作伙伴文档更新日志 `pay.wechatpay.cn/wiki/doc/apiv3_partner/release/chapter6_2.shtml`。教训：**自造的文档深链必须 WebFetch 验证发布主体/标题，不能凭 ID 猜测**。
+- **构建**：父目录 `node build_html.js`（index.html 1742.4 KB），wechat-weekly 内 `node ../clean_tags.js`（1743.1 KB）。用 `_p33_block.html` 片段 + `_insert_p33.js` 严格 replaceOnce 断言插入（5处：p32去active、插入p33块、PERIODS、activePeriodId、footer两处日期），用完即删；保留 build_html.js.bak_p33 备份后清理。
+- **校验**：active 仅 p33、script 1/1、period-content 36/36 闭合、无残留 `${`、mobile/print @media 各 1、JS 语法 OK（len=16560）、p33 在 PERIODS 首条且 activePeriodId='p33'、p33 div 188/188 平衡、p33 item/title/link 均 21 且 dim-count 和 21 一致、footer「最近 2026年12月15日 / 下次 2026年12月22日（周二）」。
+- **推送**：`git add index.html` → commit `19a88a4` → `git push origin main`（e39ec9a..19a88a4）→ frost-cao/wechat-weekly。父目录 build_html.js 不受版本控制、不提交。
+- **线上验证**：`https://frost-cao.github.io/wechat-weekly/` HTTP 200；首次拉取命中 CDN 旧缓存（SIZE 1955195、仍 p32 active），加 `?v=时间戳` + `Cache-Control: no-cache` 后拉取 SIZE 2044543、p33 active、footer 12/15、36 期次块，部署成功。教训：**GitHub Pages 部署后普通 curl 可能命中旧缓存，需用 cache-buster 验证**。
+- **企业微信群推送**：委派企业微信消息助理（A2A），先确认群名「今天的努力工作让股票涨了吗？」唯一命中（1个群、完全一致、内部群状态正常），再发送 p33 摘要（期次/日期/3条重点/完整链接），发送成功。
+- **下次更新日期**：2026-12-22（周二）；下期应覆盖 2026.12.15–12.21。
+- **路径注意（沿用既往教训）**：按正确方式执行（父目录 build、wechat-weekly 内 clean），未在 wechat-weekly 内执行 build_html.js。
+
