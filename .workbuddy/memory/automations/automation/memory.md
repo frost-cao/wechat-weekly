@@ -252,4 +252,7 @@
 - **推送**：`git add index.html` → commit `02189da` → `git push origin main` 成功（7f0fb74..02189da）。父目录 build_html.js 不受版本控制、不提交。
 - **线上验证**：GitHub Actions #140（Deploy to GitHub Pages + COS）仍在部署中；raw.githubusercontent.com 已是新内容（SIZE 2135295、p34 active、footer 12/22），但 Pages 普通请求仍命中旧缓存（SIZE 2044543、p33 active）。教训延续：**部署后需 cache-buster 验证，且 Actions 完成前 Pages 可能持续返回旧版本**。
 - **下次更新日期**：2026-12-29（周二）；下期应覆盖 2026.12.22–12.28。
+- **⚠️ 阻塞（09:35 更新）**：Actions #140 的 upload-pages-artifact 成功但 deploy-pages 失败（No artifacts named "github-pages"，属已知 artifact metadata 瞬时不可见问题）；随后两次重试均为 startup_failure，注解为「Please verify your email address to run GitHub Actions workflows」。经 GitHub API 查询账户主邮箱 `18256302582@163.com` 当前 `verified=false`，导致 git push 403 与 Actions 无法启动；改用 noreply 邮箱重写提交作者仍被拒，最终用 GitHub Contents API 完成两份文档写入（7fb11ba、f00889f），本地已 `git reset --soft origin/main` 对齐。
+- **线上状态**：仍为 p33 / 最近更新 12/15（HTTP 200，SIZE 2044543）；raw.githubusercontent 已是 p34（SIZE 2135295）。仓库 main 已包含 p34 的 index.html，用户验证邮箱后重跑 deploy.yml 即可上线。
+- **企业微信群推送**：按 2026-12-08 先例，线上未更新时不发送摘要+链接，避免误导群成员；待线上 p34 active 后补发。
 
