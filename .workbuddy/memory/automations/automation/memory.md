@@ -243,3 +243,13 @@
 - **下次更新日期**：2026-12-22（周二）；下期应覆盖 2026.12.15–12.21。
 - **路径注意（沿用既往教训）**：按正确方式执行（父目录 build、wechat-weekly 内 clean），未在 wechat-weekly 内执行 build_html.js。
 
+## 2026-12-22（周二）执行
+- **期次**：新增 p34 = 2026.12.15–12.21（上一完整周一到周日）。最新期次变为 p34。共 22 条（WorkBuddy 2、微信小店 9、视频号 1、微信支付 3、公众号/服务号 2、小程序/开放平台 2、企业微信 2、推客 1）。
+- **本期主线**：微信小店服饰领航激励计划（12/17 发布、12/21 起活动，货架交易费率降至 1%、单店减佣上限 800 万、站外淘天/抖音商家可报）与图书上新季激励（12/16 发布，2027/1 全月，活动前 5000 点 + 活动后最高 5%，单账号上限 50 万点）；小游戏视频号短视频 CPS 激励政策 12/16 生效（由开发者加热金改为创作者分成，IAA 新进 +25%/回流 +25%，IAP 新进 +40%/回流 +40%，至 2027/6/30）；新规速递-20261221（12/16 三项规则生效、专营店新规征集 12/16–12/22、体验分修订征集 12/17）；珠宝首饰类目规则 12/21 生效（珊瑚定向准入+CITES 证明）；微信支付长期无交易商户解控 12/21 正式生效（上期预告本期落地）+ 商家提醒 12/17 + 商户文档 12 月批次；WorkBuddy 客户端 5.13.2（12/17，三处积分异常修复、历史回放 2000 条）+ CLI v2.191.2/v2.191.3（12/15）。
+- **链接合规**：22 条链接全部官方域（www.workbuddy.cn/ai、store.weixin.qq.com、channels.weixin.qq.com、pay.weixin.qq.com、pay.wechatpay.cn、mp.weixin.qq.com、developers.weixin.qq.com、work.weixin.qq.com、developer.work.weixin.qq.com）。鸿蒙视频号功能、微信支付商家提醒/声音清晰度增强、企微 5.0.16 推送时间均标注「第三方整理/非官方公告」且未挂第三方媒体链接。
+- **构建**：父目录 `node build_html.js`（index.html 1818.4 KB）→ wechat-weekly 内 `node ../clean_tags.js`（1819.1 KB）。用 `_p34_block.html` + `_insert_p34.js` 严格 replaceOnce 断言插入 6 处（p33 去 active、插块、PERIODS、activePeriodId、footer 两处日期），备份 `build_html.js.bak_p34`。
+- **校验**：16 项全过——active 仅 p34、PERIODS 首条 p34、activePeriodId='p34'、period-content 37/37、p34 div 195/195、item/title/link 22/22/22、dim-count 和 22、生成 HTML 无残留 `${`、script 1/1、mobile/print @media 各 1、JS 语法 OK（len=16665）、footer「最近 2026年12月22日 / 下次 2026年12月29日（周二）」、22 链接全官方域。
+- **推送**：`git add index.html` → commit `02189da` → `git push origin main` 成功（7f0fb74..02189da）。父目录 build_html.js 不受版本控制、不提交。
+- **线上验证**：GitHub Actions #140（Deploy to GitHub Pages + COS）仍在部署中；raw.githubusercontent.com 已是新内容（SIZE 2135295、p34 active、footer 12/22），但 Pages 普通请求仍命中旧缓存（SIZE 2044543、p33 active）。教训延续：**部署后需 cache-buster 验证，且 Actions 完成前 Pages 可能持续返回旧版本**。
+- **下次更新日期**：2026-12-29（周二）；下期应覆盖 2026.12.22–12.28。
+
